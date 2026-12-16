@@ -32,11 +32,13 @@
 - [Public access may be blocked at account level](https://raw.githubusercontent.com/jbdamask/aws-learnings-library/main/lessons/s3-001.md): Account-level Block Public Access overrides bucket policies; use CloudFront with Origin Access Control instead.
 - [Browser direct-to-S3 uploads need bucket CORS](https://raw.githubusercontent.com/jbdamask/aws-learnings-library/main/lessons/s3-002.md): Presigned-URL uploads bypass API Gateway, so the browser preflights S3 directly — use a dedicated uploads bucket with CORS.
 - [Enable S3 versioning by default on data you don't want to lose](https://raw.githubusercontent.com/jbdamask/aws-learnings-library/main/lessons/s3-003-30.md): Turn on S3 versioning for any bucket whose data matters — WORM or write-many — so accidental deletes/overwrites are recoverable; the only reason to skip it is if losing the data is genuinely fine.
+- [Check account-level S3 Block Public Access; don't assume it's on](https://raw.githubusercontent.com/jbdamask/aws-learnings-library/main/lessons/s3-004-09.md): New buckets get Block Public Access by default (since April 2023), but the account-level setting is a separate switch that may be off; check it, and audit every bucket before turning it on in a shared account.
 
 ## CloudFront
 
 - [Compression requires caching](https://raw.githubusercontent.com/jbdamask/aws-learnings-library/main/lessons/cloudfront-001.md): EnableAcceptEncodingGzip is invalid on a cache policy with caching disabled; set it false for no-cache policies.
 - [Signed-cookie key rotation must use two-key overlap](https://raw.githubusercontent.com/jbdamask/aws-learnings-library/main/lessons/cloudfront-002.md): Hard-cutover rotation 403s every active signed cookie for ~1h; keep both keys in the KeyGroup and sweep old keys after a grace window.
+- [Never grant the CloudFront OAC s3:ListBucket](https://raw.githubusercontent.com/jbdamask/aws-learnings-library/main/lessons/cloudfront-003-09.md): With s3:ListBucket on the OAC, a request for "/" or any prefix becomes ListObjects and CloudFront serves the full bucket listing to anyone; grant only s3:GetObject and turn 403 misses into your own 404.
 
 ## CloudFormation
 
